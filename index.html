@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Pengingat Kuliah & Tugas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="container">
+            <div class="card">
+                <h1>📚 Pengingat Kuliah</h1>
+                <p class="subtitle">Aplikasi Manajemen Jadwal & Tugas Mahasiswa</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Masukkan username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Masukkan password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <p class="info-text">Demo: username/password bebas</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboardScreen" class="screen">
+        <div class="header">
+            <h2>Dashboard</h2>
+            <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+        </div>
+        <div class="container">
+            <div class="welcome-card">
+                <h3>Selamat Datang, <span id="displayUsername"></span>! 👋</h3>
+                <p id="currentDate"></p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>📅 Jadwal Hari Ini</h3>
+                    <div id="todaySchedule" class="list-container">
+                        <p class="empty-state">Tidak ada jadwal hari ini</p>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>📝 Tugas Terdekat</h3>
+                    <div id="upcomingTasks" class="list-container">
+                        <p class="empty-state">Tidak ada tugas mendatang</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="addScheduleBtn" class="btn btn-primary">Tambah Jadwal</button>
+                <button id="addTaskBtn" class="btn btn-primary">Tambah Tugas</button>
+                <button id="viewAllBtn" class="btn btn-secondary">Lihat Semua</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Schedule Screen -->
+    <div id="addScheduleScreen" class="screen">
+        <div class="header">
+            <h2>Tambah Jadwal Kuliah</h2>
+            <button class="btn btn-secondary back-btn">← Kembali</button>
+        </div>
+        <div class="container">
+            <div class="card">
+                <form id="scheduleForm">
+                    <div class="form-group">
+                        <label for="courseName">Mata Kuliah</label>
+                        <input type="text" id="courseName" placeholder="Contoh: Rekayasa Perangkat Lunak" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="scheduleDate">Tanggal</label>
+                        <input type="date" id="scheduleDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="scheduleTime">Jam</label>
+                        <input type="time" id="scheduleTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="room">Ruangan</label>
+                        <input type="text" id="room" placeholder="Contoh: Lab 301" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Simpan Jadwal</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Task Screen -->
+    <div id="addTaskScreen" class="screen">
+        <div class="header">
+            <h2>Tambah Tugas</h2>
+            <button class="btn btn-secondary back-btn">← Kembali</button>
+        </div>
+        <div class="container">
+            <div class="card">
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label for="taskCourse">Mata Kuliah</label>
+                        <input type="text" id="taskCourse" placeholder="Contoh: Basis Data" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDescription">Deskripsi Tugas</label>
+                        <textarea id="taskDescription" rows="4" placeholder="Jelaskan detail tugas..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDeadline">Deadline</label>
+                        <input type="datetime-local" id="taskDeadline" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Simpan Tugas</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- View All Screen -->
+    <div id="viewAllScreen" class="screen">
+        <div class="header">
+            <h2>Daftar Jadwal & Tugas</h2>
+            <button class="btn btn-secondary back-btn">← Kembali</button>
+        </div>
+        <div class="container">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="schedules">Jadwal Kuliah</button>
+                <button class="tab-btn" data-tab="tasks">Daftar Tugas</button>
+            </div>
+
+            <div class="tab-content active" id="schedulesTab">
+                <div id="allSchedules" class="list-container">
+                    <p class="empty-state">Belum ada jadwal tersimpan</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tasksTab">
+                <div id="allTasks" class="list-container">
+                    <p class="empty-state">Belum ada tugas tersimpan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
